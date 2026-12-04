@@ -1,0 +1,357 @@
+/* =========================================================
+   Landing Page Layout & Sections
+   ========================================================= */
+.landing-nav {
+  margin-right: auto;
+}
+
+@media (max-width: 768px) {
+  .landing-nav {
+    display: none;
+  }
+}
+
+/* =========================================================
+   Full-Screen Hero
+   ========================================================= */
+.landing-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--header-height) + 3rem) var(--gutter) 4.5rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.hero-media-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-base-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55) saturate(1.05);
+  transform: scale(1.03);
+}
+
+.hero-poster-collage {
+  position: absolute;
+  inset: -4%;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.75rem;
+  opacity: 0;
+  transform: rotate(-4deg) scale(1.06);
+  transition: opacity 500ms var(--ease-smooth);
+  pointer-events: none;
+}
+
+.hero-poster-collage.is-loaded {
+  opacity: 0.34;
+}
+
+.hero-collage-tile {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  filter: saturate(0.85) contrast(1.05);
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(20, 20, 20, 0.42) 0%, rgba(20, 20, 20, 0.88) 72%),
+    linear-gradient(180deg, rgba(20, 20, 20, 0.8) 0%, rgba(20, 20, 20, 0.32) 45%, #141414 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.hero-kicker {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f3b5b8;
+  letter-spacing: 0.02em;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 4.6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: #ffffff;
+}
+
+.hero-subtext {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: var(--text-secondary);
+  max-width: 58ch;
+  line-height: 1.55;
+}
+
+.hero-cta-row {
+  margin-top: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================================
+   Shared Section Layout
+   ========================================================= */
+.landing-section {
+  padding: clamp(3.5rem, 6vw, 5.5rem) var(--gutter);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.section-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.section-subtitle {
+  margin-top: 0.45rem;
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  max-width: 62ch;
+}
+
+/* =========================================================
+   Trending Teaser Grid (6 to 8 Live Posters)
+   ========================================================= */
+.teaser-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 1.1rem;
+}
+
+.teaser-grid .movie-card {
+  width: 100%;
+}
+
+.teaser-grid .skeleton-card {
+  width: 100%;
+}
+
+@media (min-width: 1200px) {
+  .teaser-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+   3 Feature Blocks (Alternating Split Layout)
+   ========================================================= */
+.feature-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 5vw, 4.5rem);
+}
+
+.feature-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: stretch;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+}
+
+.feature-block.is-reversed .feature-copy {
+  order: 2;
+}
+
+.feature-block.is-reversed .feature-media {
+  order: 1;
+}
+
+.feature-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 0.5rem 0.25rem;
+}
+
+.feature-index {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent-red);
+}
+
+.feature-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.feature-desc {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 52ch;
+}
+
+.feature-media {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  min-height: 260px;
+}
+
+.feature-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .feature-block {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-block.is-reversed .feature-copy,
+  .feature-block.is-reversed .feature-media {
+    order: initial;
+  }
+
+  .feature-media {
+    aspect-ratio: 4 / 3;
+    min-height: 210px;
+  }
+}
+
+/* =========================================================
+   FAQ Accordion
+   ========================================================= */
+.faq-container {
+  max-width: 880px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.faq-item {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 180ms var(--ease-smooth);
+}
+
+.faq-item.is-open {
+  border-color: var(--border-strong);
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.35rem;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-smooth);
+}
+
+.faq-trigger:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.faq-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: transform 200ms var(--ease-smooth), color 160ms var(--ease-smooth);
+}
+
+.faq-item.is-open .faq-icon {
+  transform: rotate(45deg);
+  color: var(--accent-red);
+}
+
+.faq-panel {
+  padding: 0 1.35rem 1.25rem;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 1rem;
+}
+
+.faq-cta-box {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.faq-cta-text {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+  .hero-poster-collage {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

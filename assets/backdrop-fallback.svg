@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Movie backdrop unavailable">
+  <defs>
+    <linearGradient id="backdropBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d1416" />
+      <stop offset="50%" stop-color="#141414" />
+      <stop offset="100%" stop-color="#0b0b0b" />
+    </linearGradient>
+    <radialGradient id="spot" cx="70%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#e50914" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#141414" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#backdropBg)" />
+  <rect width="1280" height="720" fill="url(#spot)" />
+  <g opacity="0.16" stroke="#ffffff" stroke-width="1.5" fill="none">
+    <circle cx="960" cy="280" r="140" />
+    <circle cx="960" cy="280" r="92" />
+    <circle cx="960" cy="280" r="36" />
+  </g>
+</svg>

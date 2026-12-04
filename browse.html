@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browse Movies — CinePulse</title>
+    <meta
+      name="description"
+      content="Browse live Now Playing, Trending, Popular, Top Rated, Upcoming, and personalized mood-driven movie recommendations on CinePulse."
+    />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/browse.css" />
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader">
+      <a href="index.html" class="brand-wordmark" data-landing-link aria-label="CinePulse Home">
+        Cine<span>Pulse</span>
+      </a>
+
+      <nav class="header-nav browse-nav" aria-label="Browse navigation">
+        <a href="#featuredHero" class="header-nav-link is-active" data-nav-target="home">Home</a>
+        <a href="#row-now-playing" class="header-nav-link" data-nav-target="now-playing">Now Playing</a>
+        <a href="#row-popular" class="header-nav-link" data-nav-target="popular">Popular</a>
+        <a href="#row-top-rated" class="header-nav-link" data-nav-target="top-rated">Top Rated</a>
+        <a href="#row-my-list" class="header-nav-link" data-nav-target="my-list">My List</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-control" id="searchControl">
+          <button
+            type="button"
+            class="btn-icon search-toggle-btn"
+            id="searchToggleBtn"
+            aria-label="Open movie search"
+            aria-expanded="false"
+            aria-controls="movieSearchInput"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </button>
+          <input
+            type="search"
+            id="movieSearchInput"
+            class="search-input"
+            placeholder="Titles, genres, moods..."
+            aria-label="Search movies"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            class="search-clear-btn"
+            id="searchClearBtn"
+            aria-label="Clear search"
+            hidden
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="browseMain">
+      <!-- Mobile Quick Navigation (non-sticky so mobile sticky height stays compact) -->
+      <nav class="browse-mobile-nav" aria-label="Mobile browse navigation">
+        <a href="#featuredHero" class="header-nav-link is-active" data-nav-target="home">Home</a>
+        <a href="#row-now-playing" class="header-nav-link" data-nav-target="now-playing">Now Playing</a>
+        <a href="#row-popular" class="header-nav-link" data-nav-target="popular">Popular</a>
+        <a href="#row-top-rated" class="header-nav-link" data-nav-target="top-rated">Top Rated</a>
+        <a href="#row-my-list" class="header-nav-link" data-nav-target="my-list">My List</a>
+      </nav>
+
+      <!-- Featured Billboard Hero (Autoplaying Trailer + Backdrop) -->
+      <section class="featured-hero" id="featuredHero" aria-label="Featured film"></section>
+
+      <!-- Global Error / Setup Fallback Banner (only shown if API fails) -->
+      <section class="global-banner-section" id="globalBannerSection" hidden></section>
+
+      <!-- Mood Presets & Genre Filter Bar -->
+      <section class="discovery-toolbar" id="discoveryToolbar" aria-label="Mood and genre filters">
+        <div class="toolbar-inner">
+          <div class="mood-bar" id="moodFilterBar" role="group" aria-label="Mood presets"></div>
+          <div class="genre-bar" id="genreFilterBar" role="group" aria-label="Genre filters"></div>
+        </div>
+      </section>
+
+      <!-- Live Search Results View -->
+      <section class="grid-results-section" id="searchResultsSection" hidden aria-live="polite"></section>
+
+      <!-- Mood / Genre Filtered Results View -->
+      <section class="grid-results-section" id="filteredResultsSection" hidden aria-live="polite"></section>
+
+      <!-- Netflix-Style Multi-Row Catalog & Recommendations -->
+      <div class="rows-stack" id="rowsStack">
+        <section class="movie-row-section" id="row-recommended" aria-labelledby="title-recommended"></section>
+        <section class="movie-row-section" id="row-because" aria-labelledby="title-because"></section>
+        <section class="movie-row-section" id="row-top-10" aria-labelledby="title-top-10"></section>
+        <section class="movie-row-section" id="row-now-playing" aria-labelledby="title-now-playing"></section>
+        <section class="movie-row-section" id="row-action-thrillers" aria-labelledby="title-action-thrillers"></section>
+        <section class="movie-row-section" id="row-trending" aria-labelledby="title-trending"></section>
+        <section class="movie-row-section" id="row-scifi-mystery" aria-labelledby="title-scifi-mystery"></section>
+        <section class="movie-row-section" id="row-popular" aria-labelledby="title-popular"></section>
+        <section class="movie-row-section" id="row-feel-good" aria-labelledby="title-feel-good"></section>
+        <section class="movie-row-section" id="row-top-rated" aria-labelledby="title-top-rated"></section>
+        <section class="movie-row-section" id="row-upcoming" aria-labelledby="title-upcoming"></section>
+        <section class="movie-row-section" id="row-my-list" aria-labelledby="title-my-list"></section>
+      </div>
+    </main>
+
+    <!-- Footer with TMDB Credit -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <a href="index.html" class="brand-wordmark" data-landing-link>Cine<span>Pulse</span></a>
+          <div class="footer-links">
+            <a href="index.html" data-landing-link>Landing</a>
+            <a href="#row-now-playing">Now Playing</a>
+            <a href="#row-trending">Trending</a>
+            <a href="#row-top-rated">Top Rated</a>
+            <a href="#row-my-list">My List</a>
+          </div>
+        </div>
+        <div class="footer-tmdb">
+          <p class="tmdb-credit">
+            <span class="tmdb-mark">TMDB</span>
+            <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+          </p>
+          <p>&copy; <span id="footerYear">2026</span> CinePulse</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Movie Details & Autoplaying Trailer Modal -->
+    <div
+      class="modal-backdrop movie-modal-backdrop"
+      id="movieModal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="movieModalTitle"
+    >
+      <div class="movie-modal-dialog" id="movieModalDialog">
+        <button type="button" class="btn-icon movie-modal-close" id="movieModalCloseBtn" aria-label="Close movie details">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+        <div id="movieModalBody"></div>
+      </div>
+    </div>
+
+    <!-- Silent Fallback API Key Modal (triggered only if key is missing/invalid) -->
+    <div class="modal-backdrop" id="apiKeyModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="apiKeyModalTitle">
+      <div class="key-modal-dialog">
+        <div class="key-modal-header">
+          <h2 class="key-modal-title" id="apiKeyModalTitle">Connect TMDB API Key</h2>
+          <button type="button" class="btn-icon" id="apiKeyCloseBtn" aria-label="Close API key modal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <p class="key-modal-desc">
+          CinePulse loads live movies, posters, cast, and trailers directly from TMDB. Paste your TMDB v3 API key (or v4 Read Access Token) below, or update <code>js/config.js</code>.
+        </p>
+        <form class="key-modal-form" id="apiKeyForm">
+          <div>
+            <label for="apiKeyInput" class="key-input-label">TMDB v3 API Key or Read Access Token</label>
+            <input
+              type="text"
+              id="apiKeyInput"
+              class="key-input"
+              placeholder="Paste your TMDB key here..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <p class="key-modal-status" id="apiKeyStatus" aria-live="polite"></p>
+          <div class="key-modal-footer">
+            <button type="button" class="btn btn-ghost" id="apiKeyClearBtn">Clear Saved Key</button>
+            <button type="submit" class="btn btn-primary" id="apiKeySaveBtn">Save &amp; Load Movies</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./js/browse.js"></script>
+  </body>
+</html>

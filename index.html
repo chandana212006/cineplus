@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CinePulse — Personalized Mood & Genre Movie Discovery</title>
+    <meta
+      name="description"
+      content="Discover films matched to your mood, favorite genres, and personal watchlist. Powered by live TMDB cinema data."
+    />
+    <meta property="og:title" content="CinePulse — Personalized Mood & Genre Movie Discovery" />
+    <meta
+      property="og:description"
+      content="Discover films matched to your mood, favorite genres, and personal watchlist. Powered by live TMDB cinema data."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/landing.css" />
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader">
+      <a href="index.html" class="brand-wordmark" aria-label="CinePulse Home">
+        Cine<span>Pulse</span>
+      </a>
+
+      <nav class="header-nav landing-nav" aria-label="Primary navigation">
+        <a href="#trending-teaser" class="header-nav-link">Trending</a>
+        <a href="#features" class="header-nav-link">Features</a>
+        <a href="#faq" class="header-nav-link">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="signInBtn" data-browse-link>
+          Sign in
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Full-Screen Hero -->
+      <section class="landing-hero" aria-labelledby="heroHeadline">
+        <div class="hero-media-layer" aria-hidden="true">
+          <img
+            src="./assets/hero-backdrop.jpg"
+            alt=""
+            class="hero-base-img"
+            referrerpolicy="no-referrer"
+          />
+          <div class="hero-poster-collage" id="heroCollage"></div>
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="hero-content">
+          <p class="hero-kicker">Personalized Mood &amp; Genre Movie Discovery</p>
+          <h1 id="heroHeadline" class="hero-headline">
+            Stop scrolling catalogs. Find the film that fits tonight’s mood.
+          </h1>
+          <p class="hero-subtext">
+            Filter live theatrical releases, trending hits, and hidden gems by vibe, genre, and your personal watchlist.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary btn-lg" id="heroGetStartedBtn" data-browse-link>
+              <span>Get Started</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Trending Teaser (6 to 8 Live Posters from TMDB) -->
+      <section class="landing-section" id="trending-teaser" aria-labelledby="teaserHeading">
+        <div class="section-container">
+          <div class="section-header-row">
+            <div>
+              <h2 id="teaserHeading" class="section-title">Trending This Week</h2>
+              <p class="section-subtitle">
+                Live global momentum pulled straight from TMDB—hover to preview ratings or jump in to watch trailers.
+              </p>
+            </div>
+          </div>
+
+          <div class="teaser-strip-wrap" id="teaserContainer" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Section 2: 3 Alternating Feature Blocks -->
+      <section class="landing-section" id="features" aria-labelledby="featuresHeading">
+        <div class="section-container">
+          <div class="section-header-row">
+            <div>
+              <h2 id="featuresHeading" class="section-title">Built Around How You Actually Pick Movies</h2>
+              <p class="section-subtitle">
+                Every control trims decision fatigue so you spend the evening watching, not browsing menus.
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-blocks">
+            <article class="feature-block">
+              <div class="feature-copy">
+                <span class="feature-index">01. Mood-First Discovery</span>
+                <h3 class="feature-title">Pick your vibe before you pick a title</h3>
+                <p class="feature-desc">
+                  Choose from curated mood presets—Feel-Good, Adrenaline, Mind-Bending, Heartfelt, or Late-Night Thrills—to instantly narrow live releases and acclaimed favorites down to what fits right now.
+                </p>
+              </div>
+              <div class="feature-media">
+                <img
+                  src="./assets/feature-mood.jpg"
+                  alt="Warm dark cinema console representing personalized mood curation"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+            </article>
+
+            <article class="feature-block is-reversed">
+              <div class="feature-copy">
+                <span class="feature-index">02. Instant Genre &amp; Live Search</span>
+                <h3 class="feature-title">Zero-lag filtering across live TMDB catalogs</h3>
+                <p class="feature-desc">
+                  Combine interactive genre chips with debounced live search to pull trailers, full cast lists, runtimes, and similar titles without leaving your flow.
+                </p>
+              </div>
+              <div class="feature-media">
+                <img
+                  src="./assets/feature-search.jpg"
+                  alt="Precision 35mm cinema lenses representing sharp search and genre filtering"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+            </article>
+
+            <article class="feature-block">
+              <div class="feature-copy">
+                <span class="feature-index">03. Adaptive Personal Watchlist</span>
+                <h3 class="feature-title">A private My List that sharpens your picks</h3>
+                <p class="feature-desc">
+                  Every film you save to My List stays privately in your browser and teaches the Recommended For You row which genres you gravitate toward most.
+                </p>
+              </div>
+              <div class="feature-media">
+                <img
+                  src="./assets/feature-watchlist.jpg"
+                  alt="Evening home theater lounge representing a private personal watchlist"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: FAQ Accordion -->
+      <section class="landing-section" id="faq" aria-labelledby="faqHeading">
+        <div class="section-container faq-container">
+          <div class="section-header-row">
+            <div>
+              <h2 id="faqHeading" class="section-title">Frequently Asked Questions</h2>
+              <p class="section-subtitle">Everything you need to know before launching your stream guide.</p>
+            </div>
+          </div>
+
+          <div class="faq-list" id="faqAccordion">
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-1"
+                id="faq-btn-1"
+              >
+                <span>How does CinePulse personalize movie recommendations?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" hidden>
+                <p>
+                  CinePulse analyzes the genres of films you save to My List and combines them with live TMDB discovery sorting—plus one-tap mood presets like Feel-Good or Mind-Bending—to surface tailored picks immediately.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-2"
+                id="faq-btn-2"
+              >
+                <span>Where do the movie posters, trailers, and ratings come from?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
+                <p>
+                  All listings, posters, backdrops, cast credits, and official YouTube trailers are fetched live from The Movie Database (TMDB) v3 API—no stale or hardcoded catalogs.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-3"
+                id="faq-btn-3"
+              >
+                <span>Do I need an account to save movies to My List?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
+                <p>
+                  No sign-up or password is required. Clicking Sign in or Get Started takes you straight into the browser, and your My List is saved locally in your browser via localStorage.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-4"
+                id="faq-btn-4"
+              >
+                <span>How do I connect my TMDB API key?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
+                <p>
+                  You can either paste your free TMDB v3 API key into js/config.js or click TMDB API Key right in the app to enter and verify it in seconds.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-cta-box">
+            <p class="faq-cta-text">Ready to discover tonight’s pick?</p>
+            <button type="button" class="btn btn-primary btn-lg" id="bottomGetStartedBtn" data-browse-link>
+              Get Started
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <a href="index.html" class="brand-wordmark">Cine<span>Pulse</span></a>
+          <div class="footer-links">
+            <a href="#trending-teaser">Trending Teaser</a>
+            <a href="#features">Mood Discovery</a>
+            <a href="#faq">FAQ</a>
+            <a href="browse.html" data-browse-href>Browse Movies</a>
+          </div>
+        </div>
+        <div class="footer-tmdb">
+          <p class="tmdb-credit">
+            <span class="tmdb-mark">TMDB</span>
+            <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+          </p>
+          <p>&copy; <span id="footerYear">2026</span> CinePulse</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- TMDB API Key Configuration Modal -->
+    <div class="modal-backdrop" id="apiKeyModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="apiKeyModalTitle">
+      <div class="key-modal-dialog">
+        <div class="key-modal-header">
+          <h2 class="key-modal-title" id="apiKeyModalTitle">Connect TMDB API Key</h2>
+          <button type="button" class="btn-icon" id="apiKeyCloseBtn" aria-label="Close API key modal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <p class="key-modal-desc">
+          CinePulse uses live data from The Movie Database (TMDB). Paste your TMDB v3 API key (or v4 Read Access Token) below, or set it directly in <code>js/config.js</code>.
+        </p>
+        <form class="key-modal-form" id="apiKeyForm">
+          <div>
+            <label for="apiKeyInput" class="key-input-label">TMDB v3 API Key or Read Access Token</label>
+            <input
+              type="text"
+              id="apiKeyInput"
+              class="key-input"
+              placeholder="Paste your TMDB key here..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <p class="key-modal-status" id="apiKeyStatus" aria-live="polite"></p>
+          <div class="key-modal-footer">
+            <button type="button" class="btn btn-ghost" id="apiKeyClearBtn">Clear Saved Key</button>
+            <button type="submit" class="btn btn-primary" id="apiKeySaveBtn">Save &amp; Load Movies</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./js/landing.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "CinePulse",
+  "description": "Personalized mood and genre movie discovery powered by the TMDB API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
