@@ -1,32 +1,35 @@
-import { CONFIG } from './config.js';
-import {
-  TMDBError,
-  discoverMovies,
-  escapeHtml,
-  formatRating,
-  formatReleaseDate,
-  formatRuntime,
-  formatYear,
-  getBackdropUrl,
-  getGenres,
-  getMovieFullDetails,
-  getMovieRecommendations,
-  getMovieVideos,
-  getMyList,
-  getNowPlaying,
-  getPopular,
-  getPosterUrl,
-  getTopGenresFromMyList,
-  getTopRated,
-  getTrendingWeek,
-  getUpcoming,
-  initApiKeyModal,
-  initPageTransition,
-  isInMyList,
-  navigateWithFade,
-  searchMovies,
-  toggleMyList,
-} from './api.js';
+(function (global) {
+  'use strict';
+
+  const {
+    CONFIG,
+    TMDBError,
+    discoverMovies,
+    escapeHtml,
+    formatRating,
+    formatReleaseDate,
+    formatRuntime,
+    formatYear,
+    getBackdropUrl,
+    getGenres,
+    getMovieFullDetails,
+    getMovieRecommendations,
+    getMovieVideos,
+    getMyList,
+    getNowPlaying,
+    getPopular,
+    getPosterUrl,
+    getTopGenresFromMyList,
+    getTopRated,
+    getTrendingWeek,
+    getUpcoming,
+    initApiKeyModal,
+    initPageTransition,
+    isInMyList,
+    navigateWithFade,
+    searchMovies,
+    toggleMyList,
+  } = global.CinePulse;
 
 const state = {
   genreMap: new Map(),
@@ -379,12 +382,15 @@ async function mountFeaturedTrailer(movieId) {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
-    const originParam = encodeURIComponent(window.location.origin);
+    const originParam =
+      window.location.origin && window.location.origin.startsWith('http')
+        ? `&origin=${encodeURIComponent(window.location.origin)}`
+        : '';
     videoWrap.innerHTML = `
       <iframe
         id="heroTrailerIframe"
         class="featured-hero-iframe"
-        src="https://www.youtube.com/embed/${encodeURIComponent(trailer.key)}?autoplay=1&mute=1&controls=0&rel=0&loop=1&playlist=${encodeURIComponent(trailer.key)}&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=${originParam}"
+        src="https://www.youtube.com/embed/${encodeURIComponent(trailer.key)}?autoplay=1&mute=1&controls=0&rel=0&loop=1&playlist=${encodeURIComponent(trailer.key)}&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1${originParam}"
         title="Featured trailer background preview"
         allow="autoplay; encrypted-media; picture-in-picture"
         tabindex="-1"
@@ -1353,14 +1359,17 @@ async function openMovieModal(movieId, { autoplayTrailer = true, unmuteOnStart =
     const saved = isInMyList(details.id);
 
     const shouldAutoplay = Boolean(autoplayTrailer && trailer);
-    const originParam = encodeURIComponent(window.location.origin);
+    const originParam =
+      window.location.origin && window.location.origin.startsWith('http')
+        ? `&origin=${encodeURIComponent(window.location.origin)}`
+        : '';
 
     const heroMarkup = shouldAutoplay
       ? `
         <iframe
           id="modalTrailerIframe"
           class="trailer-embed-frame"
-          src="https://www.youtube.com/embed/${encodeURIComponent(trailer.key)}?autoplay=1&mute=${state.modalMuted ? 1 : 0}&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=${originParam}"
+          src="https://www.youtube.com/embed/${encodeURIComponent(trailer.key)}?autoplay=1&mute=${state.modalMuted ? 1 : 0}&rel=0&modestbranding=1&playsinline=1&enablejsapi=1${originParam}"
           title="${escapeHtml(title)} trailer"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen
@@ -1536,3 +1545,4 @@ async function initBrowse() {
 }
 
 initBrowse();
+})(window);
