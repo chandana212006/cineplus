@@ -121,7 +121,13 @@
     return tmdbFetch('/movie/upcoming', { page, language: 'en-US' });
   }
 
-  async function discoverMovies({ withGenres = [], sortBy = 'popularity.desc', page = 1 } = {}) {
+  async function discoverMovies({
+    withGenres = [],
+    sortBy = 'popularity.desc',
+    page = 1,
+    certificationCountry = '',
+    certificationLte = '',
+  } = {}) {
     const params = {
       sort_by: sortBy,
       include_adult: false,
@@ -131,6 +137,12 @@
     };
     if (withGenres.length > 0) {
       params.with_genres = withGenres.join(',');
+    }
+    if (certificationCountry) {
+      params.certification_country = certificationCountry;
+    }
+    if (certificationLte) {
+      params['certification.lte'] = certificationLte;
     }
     return tmdbFetch('/discover/movie', params);
   }

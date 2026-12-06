@@ -39,6 +39,9 @@ const state = {
   searchQuery: '',
   searchAbortController: null,
   featuredMovie: null,
+  spotlightPool: [],
+  spotlightIndex: 0,
+  spotlightTimer: null,
   heroTrailerKey: null,
   heroMuted: true,
   heroPausedByModal: false,
@@ -409,22 +412,76 @@ async function mountFeaturedTrailer(movieId) {
   }
 }
 
-async function selectFeaturedCandidate(movies) {
-  const withBackdrop = movies.filter((m) => m.backdrop_path && m.overview);
-  const pool = withBackdrop.length ? withBackdrop.slice(0, 5) : movies.slice(0, 3);
-  if (!pool.length) return null;
-
-  for (const movie of pool) {
-    try {
-      const vids = await getMovieVideos(movie.id);
-      if (pickYouTubeTrailer(vids)) {
-        return movie;
-      }
-    } catch {
-      // Continue checking
-    }
+function buildSpotlightPool(nowPlaying, trending, popular) {
+  const seen = new Set();
+  const combined = [...(nowPlaying || []), ...(trending || []), ...(popular || [])];
+  const pool = [];
+  for (const movie of combined) {
+    if (!movie || !movie.id || seen.has(movie.id)) continue;
+    if (movie.adult === true || !movie.backdrop_path || !movie.overview) continue;
+    seen.add(movie.id);
+    pool.push(movie);
+    if (pool.length >= 8) break;
   }
-  return pool[0];
+  return pool;
+}
+
+function pickInitialSpotlightIndex(pool) {
+  if (pool.length <= 1) return 0;
+  let lastId = null;
+  try {
+    lastId = Number(sessionStorage.getItem('cinepulse_last_spotlight_id')) || null;
+  } catch {
+    lastId = null;
+  }
+  const candidates = pool
+    .map((m, idx) => ({ id: m.id, idx }))
+    .filter((item) => item.id !== lastId);
+  const pickFrom = candidates.length ? candidates : pool.map((m, idx) => ({ id: m.id, idx }));
+  const chosen = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+  return chosen ? chosen.idx : 0;
+}
+
+function stopSpotlightAutoRotate() {
+  if (state.spotlightTimer) {
+    window.clearInterval(state.spotlightTimer);
+    state.spotlightTimer = null;
+  }
+}
+
+function startSpotlightAutoRotate() {
+  stopSpotlightAutoRotate();
+  if (state.spotlightPool.length <= 1) return;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  state.spotlightTimer = window.setInterval(() => {
+    const isSearching = Boolean(state.searchQuery);
+    const isModalOpen = Boolean(state.activeModalMovieId);
+    const isUnmuted = !state.heroMuted;
+    const isScrolledPast = window.scrollY > 480;
+    if (isSearching || isModalOpen || isUnmuted || isScrolledPast) return;
+
+    const nextIdx = (state.spotlightIndex + 1) % state.spotlightPool.length;
+    showSpotlightAt(nextIdx);
+  }, 18000);
+}
+
+async function showSpotlightAt(index) {
+  const pool = state.spotlightPool;
+  if (!pool.length) {
+    await renderFeaturedBanner([]);
+    return;
+  }
+  const safeIndex = ((index % pool.length) + pool.length) % pool.length;
+  state.spotlightIndex = safeIndex;
+  const candidate = pool[safeIndex];
+  try {
+    sessionStorage.setItem('cinepulse_last_spotlight_id', String(candidate.id));
+  } catch {
+    // Ignore storage errors
+  }
+  await renderFeaturedCandidate(candidate);
 }
 
 async function renderFeaturedBanner(movies) {
@@ -442,7 +499,16 @@ async function renderFeaturedBanner(movies) {
     return;
   }
 
-  const candidate = (await selectFeaturedCandidate(movies)) || movies[0];
+  if (!state.spotlightPool.length) {
+    state.spotlightPool = movies.slice(0, 8);
+  }
+  const startIdx = pickInitialSpotlightIndex(state.spotlightPool);
+  await showSpotlightAt(startIdx);
+  startSpotlightAutoRotate();
+}
+
+async function renderFeaturedCandidate(candidate) {
+  if (!els.featuredHero || !candidate) return;
   state.featuredMovie = candidate;
   state.heroMuted = true;
 
@@ -457,6 +523,40 @@ async function renderFeaturedBanner(movies) {
     .slice(0, 3)
     .join(' · ');
   const saved = isInMyList(candidate.id);
+  const hasMultiple = state.spotlightPool.length > 1;
+
+  const dotsHtml = hasMultiple
+    ? `<div class="hero-spotlight-dots" role="tablist" aria-label="Spotlight movies">
+        ${state.spotlightPool
+          .map(
+            (m, i) => `
+              <button
+                type="button"
+                class="hero-spotlight-dot ${i === state.spotlightIndex ? 'is-active' : ''}"
+                data-spotlight-index="${i}"
+                aria-label="Spotlight ${i + 1}: ${escapeHtml(m.title || 'Movie')}"
+                aria-selected="${i === state.spotlightIndex ? 'true' : 'false'}"
+              ></button>
+            `
+          )
+          .join('')}
+      </div>`
+    : '';
+
+  const navArrowsHtml = hasMultiple
+    ? `
+      <button type="button" class="hero-spotlight-nav is-prev" id="heroSpotlightPrev" aria-label="Previous spotlight movie">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+      </button>
+      <button type="button" class="hero-spotlight-nav is-next" id="heroSpotlightNext" aria-label="Next spotlight movie">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      </button>
+    `
+    : '';
 
   els.featuredHero.innerHTML = `
     <img
@@ -468,8 +568,9 @@ async function renderFeaturedBanner(movies) {
     />
     <div class="featured-hero-video-wrap" id="heroVideoWrap" aria-hidden="true"></div>
     <div class="featured-hero-scrim"></div>
+    ${navArrowsHtml}
     <div class="featured-hero-content">
-      <p class="featured-kicker"><span class="featured-kicker-mark">C</span> Now Playing Spotlight</p>
+      <p class="featured-kicker"><span class="featured-kicker-mark">C</span> Featured Spotlight</p>
       <h1 class="featured-title">${escapeHtml(title)}</h1>
       <div class="featured-meta tabular-nums">
         ${match ? `<span class="featured-match">${match}% Match</span>` : `<span class="featured-rating">★ ${escapeHtml(rating)}</span>`}
@@ -502,6 +603,7 @@ async function renderFeaturedBanner(movies) {
           ${saved ? '✓ In My List' : '+ My List'}
         </button>
       </div>
+      ${dotsHtml}
     </div>
     <div class="featured-right-controls">
       <button
@@ -525,6 +627,24 @@ async function renderFeaturedBanner(movies) {
   });
   document.getElementById('heroWatchlistBtn')?.addEventListener('click', () => {
     handleWatchlistToggle(candidate);
+  });
+
+  document.getElementById('heroSpotlightPrev')?.addEventListener('click', () => {
+    showSpotlightAt(state.spotlightIndex - 1);
+    startSpotlightAutoRotate();
+  });
+  document.getElementById('heroSpotlightNext')?.addEventListener('click', () => {
+    showSpotlightAt(state.spotlightIndex + 1);
+    startSpotlightAutoRotate();
+  });
+  els.featuredHero.querySelectorAll('[data-spotlight-index]').forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const idx = Number(dot.getAttribute('data-spotlight-index'));
+      if (!Number.isNaN(idx)) {
+        showSpotlightAt(idx);
+        startSpotlightAutoRotate();
+      }
+    });
   });
 
   const muteBtn = document.getElementById('heroMuteBtn');
@@ -1095,8 +1215,8 @@ async function loadRecommendedRow() {
   const topGenres = getTopGenresFromMyList(2);
   const genreNames = topGenres.map((id) => state.genreMap.get(id)).filter(Boolean);
   const note = genreNames.length
-    ? `Matched to your My List taste (${genreNames.join(' & ')})`
-    : 'Top-rated audience favorites';
+    ? `Family & PG-13 picks matched to your My List (${genreNames.join(' & ')})`
+    : 'Top-rated PG-13 & family audience favorites';
 
   renderRowSkeleton(section, 'Recommended For You');
   try {
@@ -1104,14 +1224,17 @@ async function loadRecommendedRow() {
       withGenres: topGenres.length ? [topGenres.join('|')] : [],
       sortBy: 'vote_average.desc',
       page: 1,
+      certificationCountry: 'US',
+      certificationLte: 'PG-13',
     });
     const myListIds = new Set(getMyList().map((m) => m.id));
-    const filtered = (data.results || []).filter((m) => !myListIds.has(m.id));
+    const safeResults = (data.results || []).filter((m) => m && m.adult !== true);
+    const filtered = safeResults.filter((m) => !myListIds.has(m.id));
     renderMovieRow(section, {
       id: 'recommended',
       title: 'Recommended For You',
       note,
-      movies: filtered.length ? filtered : data.results || [],
+      movies: filtered.length ? filtered : safeResults,
     });
   } catch (err) {
     renderRowError(section, 'Recommended For You', err, loadRecommendedRow);
@@ -1214,7 +1337,7 @@ async function loadAllBrowseData() {
     showGlobalErrorBanner(err);
   }
 
-  const [nowPlayingMovies, trendingMovies] = await Promise.all([
+  const [nowPlayingMovies, trendingMovies, , , popularMovies] = await Promise.all([
     loadStandardRow(
       'row-now-playing',
       'now-playing',
@@ -1269,7 +1392,10 @@ async function loadAllBrowseData() {
     });
   }
 
-  if (nowPlayingMovies && nowPlayingMovies.length) {
+  state.spotlightPool = buildSpotlightPool(nowPlayingMovies, trendingMovies, popularMovies);
+  if (state.spotlightPool.length) {
+    await renderFeaturedBanner(state.spotlightPool);
+  } else if (nowPlayingMovies && nowPlayingMovies.length) {
     await renderFeaturedBanner(nowPlayingMovies);
   } else {
     await renderFeaturedBanner([]);

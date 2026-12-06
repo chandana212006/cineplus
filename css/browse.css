@@ -301,6 +301,69 @@
   color: #ffffff;
 }
 
+.hero-spotlight-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 44px;
+  height: 64px;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(20, 20, 20, 0.48);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 180ms var(--ease-smooth), background-color 180ms var(--ease-smooth);
+}
+
+.featured-hero:hover .hero-spotlight-nav,
+.featured-hero:focus-within .hero-spotlight-nav {
+  opacity: 1;
+}
+
+.hero-spotlight-nav:hover {
+  background: rgba(20, 20, 20, 0.85);
+}
+
+.hero-spotlight-nav.is-prev {
+  left: 0.5rem;
+}
+
+.hero-spotlight-nav.is-next {
+  right: 0.5rem;
+}
+
+.hero-spotlight-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.hero-spotlight-dot {
+  width: 20px;
+  height: 3px;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.32);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 180ms var(--ease-smooth), width 180ms var(--ease-smooth);
+}
+
+.hero-spotlight-dot:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.hero-spotlight-dot.is-active {
+  width: 30px;
+  background: #ffffff;
+}
+
 .featured-skeleton {
   position: relative;
   z-index: 3;
